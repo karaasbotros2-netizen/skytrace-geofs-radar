@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Lufthansa PTFS · Bot Profile</title>
+    <link rel="stylesheet" href="/dashboard.css" />
+    <script type="module" src="/dashboard.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Lufthansa PTFS dashboard">
+          <span class="brand-mark">✈</span>
+          <span><strong>LUFTHANSA</strong><small>PTFS BOT CONTROL</small></span>
+        </a>
+        <span class="local-status"><i></i> LOCAL DASHBOARD</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">BOT PROFILE</p>
+        <h1>Make it <span>recognizable.</span></h1>
+        <p class="lede">Update the bot’s Discord name and profile picture. This dashboard changes the bot profile only; it does not edit bot code.</p>
+      </section>
+
+      <section class="profile-card" aria-labelledby="profile-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">IDENTITY SETTINGS</p>
+            <h2 id="profile-title">Discord profile</h2>
+          </div>
+          <span class="shield">LOCAL ONLY</span>
+        </div>
+
+        <div class="profile-preview">
+          <img id="avatar-preview" class="avatar" alt="Current bot profile picture" />
+          <div>
+            <p class="eyebrow">CURRENT BOT</p>
+            <strong id="current-name">Connecting…</strong>
+            <span>Profile updates are applied through Discord.</span>
+          </div>
+        </div>
+
+        <form id="profile-form">
+          <label for="bot-name">Bot name</label>
+          <input id="bot-name" name="username" type="text" minlength="2" maxlength="32" autocomplete="off" required />
+          <p class="hint">2–32 characters. Discord may rate-limit name changes.</p>
+
+          <label for="avatar-file">Profile picture</label>
+          <div class="upload-row">
+            <input id="avatar-file" name="avatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+            <span class="hint">PNG, JPEG, WebP or GIF · up to 8 MB</span>
+          </div>
+
+          <div id="status" class="status" role="status" aria-live="polite"></div>
+          <button id="save-button" type="submit"><span>Save profile</span><b>↗</b></button>
+        </form>
+      </section>
+
+      <footer>
+        <span>LUFTHANSA AIRLINES · PTFS</span>
+        <span>Your bot token stays on the bot process.</span>
+      </footer>
+    </main>
+  </body>
+</html>
