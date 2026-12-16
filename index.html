@@ -3,11 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#071521" />
-    <title>SkyTrace | GeoFS Radar</title>
+    <meta name="theme-color" content="#141414" />
+    <title>PolyTrack AI</title>
+    <link rel="stylesheet" href="./css/message_box_ui.css" />
+    <link rel="stylesheet" href="./css/customization.css" />
+    <link rel="stylesheet" href="./css/checkpoint_ui.css" />
+    <link rel="stylesheet" href="./css/debug_ui.css" />
+    <link rel="stylesheet" href="./css/editor.css" />
+    <link rel="stylesheet" href="./css/editor_height_selector.css" />
+    <link rel="stylesheet" href="./css/editor_checkpoint_order.css" />
+    <link rel="stylesheet" href="./css/hint.css" />
+    <link rel="stylesheet" href="./css/leaderboard.css" />
+    <link rel="stylesheet" href="./css/loading_spinner.css" />
+    <link rel="stylesheet" href="./css/loading_ui.css" />
+    <link rel="stylesheet" href="./css/menu.css" />
+    <link rel="stylesheet" href="./css/nickname.css" />
+    <link rel="stylesheet" href="./css/settings_menu.css" />
+    <link rel="stylesheet" href="./css/speedometer.css" />
+    <link rel="stylesheet" href="./css/theme.css" />
+    <link rel="stylesheet" href="./css/time_announcer.css" />
+    <link rel="stylesheet" href="./css/timer.css" />
+    <link rel="stylesheet" href="./css/training_mode.css" />
+    <link rel="stylesheet" href="./css/track_export_ui.css" />
+    <link rel="stylesheet" href="./css/track_info.css" />
+    <link rel="stylesheet" href="./css/track_selection_ui.css" />
+    <link rel="stylesheet" href="./css/transition_system.css" />
+    <link rel="stylesheet" href="./css/verifier.css" />
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%images/favicon.ico" />
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="./main.js"></script>
+    <canvas id="screen"></canvas>
+    <div id="ui"></div>
+    <div id="transition-layer"></div>
+
+    <script type="module" src="%BASE_URL%training/web/training_mode.js" defer></script>
+    <script type="module">
+      const base = import.meta.env.BASE_URL
+      const loadScript = (path, module = false) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = `${base}${path}`
+        if (module) script.type = 'module'
+        script.onload = resolve
+        script.onerror = () => reject(new Error(`Could not load ${path}`))
+        document.head.appendChild(script)
+      })
+
+      try {
+        await loadScript('lib/ammo.js')
+        await loadScript('dist/main.bundle.js', true)
+      } catch (error) {
+        console.error('PolyTrack could not start.', error)
+        throw error
+      }
+    </script>
   </body>
 </html>

@@ -39,3 +39,52 @@ export async function getAtis() {
 export async function getControllers() {
   return fetch24Data('/controllers')
 }
+
+export async function getAircraft() {
+  return fetch24Data('/acft-data', 3_000)
+}
+
+export async function getControllerStatus(discordId) {
+  if (!/^\d{17,20}$/.test(discordId)) {
+    throw new Error('A valid Discord user ID is required for controller verification.')
+  }
+  const result = await fetch24Data(`/is-controller/${encodeURIComponent(discordId)}`, 0)
+  if (typeof result !== 'boolean') {
+    throw new Error('The 24data controller verification response was not a boolean.')
+  }
+  return result
+}
+
+export function filterQueuedPositions(positions, airport) {
+  if (!Array.isArray(positions)) {
+    throw new Error('The 24data controllers response was not an array.')
+  }
+  const airportCode = airport.trim().toUpperCase()
+  return positions
+    .filter((position) =>
+      position.airport?.toUpperCase() === airportCode
+      && Array.isArray(position.queue)
+      && position.queue.length > 0,
+    )
+    .sort((a, b) => String(a.position).localeCompare(String(b.position)))
+}
+
+export function filterEmergencyAircraft(aircraftData) {
+  if (!aircraftData || typeof aircraftData !== 'object' || Array.isArray(aircraftData)) {
+    throw new Error('The 24data aircraft response was not an aircraft object.')
+  }
+  return Object.entries(aircraftData)
+    .filter(([, aircraft]) => aircraft?.isEmergencyOccuring === true)
+    .sort(([callsignA], [callsignB]) => callsignA.localeCompare(callsignB))
+}
+
+export function searchAircraft(aircraftData, query) {
+  if (!aircraftData || typeof aircraftData !== 'object' || Array.isArray(aircraftData)) {
+    throw new Error('The 24data aircraft response was not an aircraft object.')
+  }
+  const searchTerm = query.trim().toUpperCase()
+  return Object.entries(aircraftData)
+    .filter(([callsign]) => callsign.toUpperCase().includes(searchTerm))
+    .map(([callsign, aircraft]) => [callsign.toUpperCase(), aircraft])
+    .sort(([callsignA], [callsignB]) => callsignA.localeCompare(callsignB))
+}

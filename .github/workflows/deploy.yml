@@ -1,4 +1,4 @@
-name: Deploy SkyTrace to GitHub Pages
+name: Deploy PolyTrack AI to GitHub Pages
 
 on:
   push:

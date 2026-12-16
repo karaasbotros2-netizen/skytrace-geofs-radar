@@ -4,3 +4,8 @@ dist/
 .env
 data/
 /senti-bot/data/
+.venv/
+__pycache__/
+*.pyc
+training/checkpoints/
+training/runs/

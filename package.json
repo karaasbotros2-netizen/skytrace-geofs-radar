@@ -7,12 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "ai:train": ".venv/bin/python -m training",
     "bot": "node bot/main.js",
     "bot:united": "node united-bot/main.js",
     "bot:senti": "node senti-bot/main.js",
     "test:bot": "node --test"
   },
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "discord.js": "^14.25.1",
     "dotenv": "^16.6.1"
   },
